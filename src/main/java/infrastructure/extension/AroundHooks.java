@@ -3,6 +3,7 @@ package infrastructure.extension;
 import com.codeborne.selenide.WebDriverRunner;
 import infrastructure.config.ChromeConfig;
 import infrastructure.config.Configs;
+import infrastructure.database.DatabaseConnection;
 import infrastructure.drivers.CustomDriver;
 import org.junit.jupiter.api.extension.AfterEachCallback;
 import org.junit.jupiter.api.extension.BeforeAllCallback;
@@ -44,5 +45,6 @@ public class AroundHooks implements BeforeAllCallback, BeforeEachCallback, After
     public void afterEach(ExtensionContext extensionContext) {
         closeWebDriverRunner();
         closeWebDriver();
+        DatabaseConnection.INSTANCE.closeConnection();
     }
 }
